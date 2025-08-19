@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Feliz Aniversário, Princesa JoJo ✨❤️</title>
+  <meta name="description" content="Um pequeno conto de fadas interativo para a Princesa JoJo, do Reino de São Bernardo do Campo. Com amor, do cavaleiro Dennys." />
+  <meta property="og:title" content="Feliz Aniversário, Princesa JoJo ✨❤️" />
+  <meta property="og:description" content="Um conto de fadas interativo feito com amor pelo cavaleiro Dennys." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#ff9ab3" />
+  <style>
+    :root{
+      --bg1:#ffdde1; /* rosa claro */
+      --bg2:#ee9ca7; /* rosa médio */
+      --rose:#ff4d6d; /* rosa forte */
+      --wine:#a11a3a; /* vinho */
+      --cream:#fff7f9; /* quase branco rosado */
+      --ink:#43213b; /* roxo escuro para texto */
+      --glow:#ffd1dc; /* brilho */
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color:var(--ink);
+      background: radial-gradient(1200px 800px at 80% -20%, #ffffffd0, transparent 60%),
+                  radial-gradient(1000px 700px at -20% 10%, #ffffffcc, transparent 50%),
+                  linear-gradient(135deg, var(--bg1), var(--bg2));
+      overflow-x:hidden;
+    }
+
+    a{color:inherit}
+    button{font:inherit}
+
+    /* Floating hearts background */
+    .hearts{position:fixed; inset:0; pointer-events:none; z-index:0}
+    .heart{position:absolute; opacity:.7; filter:drop-shadow(0 4px 12px #00000020)}
+    .heart svg{display:block}
+    @keyframes floatUp {
+      from{transform:translateY(20vh) scale(.8) rotate(0deg); opacity:.0}
+      15%{opacity:.9}
+      to{transform:translateY(-110vh) scale(1.1) rotate(20deg); opacity:0}
+    }
+
+    /* Hero */
+    header.hero{
+      position:relative; z-index:1;
+      min-height:92vh; display:grid; place-items:center; text-align:center; padding:3rem 1.25rem;
+    }
+    .badge{
+      display:inline-flex; align-items:center; gap:.5rem; padding:.5rem .9rem; border-radius:999px;
+      background: #ffffffaa; backdrop-filter:saturate(140%) blur(6px);
+      border:1px solid #ffffff80; box-shadow:0 8px 30px #ff3a6f2a;
+      font-weight:600; letter-spacing:.3px;
+    }
+    .badge svg{width:18px; height:18px}
+
+    h1.title{
+      margin:.9rem 0 0; font-weight:900; line-height:1.05; letter-spacing:.2px;
+      font-size: clamp(2.1rem, 5vw, 4rem);
+      text-shadow:0 1px 0 #fff, 0 14px 30px #a11a3a26;
+    }
+    .subtitle{opacity:.9; max-width:60ch; margin:.8rem auto 1.4rem; font-size:clamp(1rem,2.2vw,1.25rem)}
+
+    .cta{
+      display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; margin-top:1.4rem
+    }
+    .btn{
+      position:relative; isolation:isolate; border:0; padding:.95rem 1.2rem; border-radius:16px;
+      background:linear-gradient(180deg, #ff7a95, var(--rose));
+      color:white; font-weight:800; letter-spacing:.4px; cursor:pointer; transform:translateZ(0);
+      box-shadow:0 10px 22px #ff4d6d44, inset 0 0 0 1px #ffffff40;
+    }
+    .btn:hover{filter:saturate(110%) brightness(1.05)}
+    .btn:active{transform:translateY(1px)}
+
+    .btn.ghost{
+      background: #ffffffcc; color:var(--wine); border:1px solid #ffffff; box-shadow:0 10px 22px #00000012;
+    }
+
+    .typewriter{
+      display:inline-block; border-right: 2px solid var(--wine); white-space:nowrap; overflow:hidden;
+      animation: caret .9s step-end infinite;
+      max-width:100%;
+    }
+    @keyframes caret{ 50%{border-color: transparent} }
+
+    /* Sections */
+    section{
+      position:relative; z-index:1; padding:3.2rem 1.25rem; 
+    }
+    .card{
+      background: #ffd3fb; border:1px solid #ffe8f59f; border-radius:24px; padding:1.2rem 1.2rem; 
+      box-shadow:0 20px 48px #ff5a7a28;
+    }
+    .grid{
+      display:grid; grid-template-columns:1fr; gap:1rem; max-width:1000px; margin:0 auto;
+    }
+    @media(min-width:720px){
+      .grid{grid-template-columns:repeat(3,1fr)}
+      .card{padding:1.4rem}
+    }
+
+    .step{display:flex; gap:.9rem; align-items:flex-start}
+    .step svg{flex:0 0 28px}
+    .step h3{margin:.2rem 0 .4rem; font-size:1.1rem}
+    .step p{margin:0; opacity:.9}
+
+    /* Envelope letter */
+    dialog#carta{
+      width:min(860px, 92vw); border:0; border-radius:24px; padding:0; overflow:hidden;
+      box-shadow:0 40px 120px #ff35554a; background:transparent;
+    }
+    .letter{
+      display:grid; grid-template-columns:1fr; gap:0; overflow:hidden; background:linear-gradient(#ffc6ef, #ffc4e1);
+    }
+    .letter-hero{
+      padding:1.4rem 1.4rem 0; display:flex; align-items:center; justify-content:space-between; gap:1rem;
+      background:linear-gradient(160deg, #ffe6ed, #fff);
+      border-bottom:1px solid #ffffff;
+    }
+    .letter h2{margin:.3rem 0 .2rem; font-size:1.6rem}
+    .letter p{margin:.2rem 0 .8rem}
+    .letter-body{padding:1.2rem 1.4rem 1.6rem; line-height:1.7}
+    .close{
+      margin-left:auto; background:#ffffff; color:var(--wine); border:1px solid #ffe3ec; border-radius:999px; padding:.55rem .75rem;
+      box-shadow:0 10px 20px #00000010; cursor:pointer
+    }
+
+    /* Footer */
+    footer{position:relative; z-index:1; text-align:center; padding:2.2rem 1rem; opacity:.9}
+
+    /* Confetti hearts burst */
+    .burst{position:fixed; inset:0; pointer-events:none}
+
+    /* Reduced motion accessibility */
+    @media (prefers-reduced-motion: reduce){
+      .heart{animation:none!important}
+      .typewriter{animation:none; border-right:0}
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating hearts canvas (SVG instances) -->
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <header class="hero">
+    <div>
+      <span class="badge" aria-label="Selo de amor verdadeiro">
+        <!-- small heart icon -->
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" aria-hidden="true"><path d="M12 21s-7.5-4.8-9.5-8.3C1.1 9.9 2.3 6.7 5 5.7c1.8-.7 3.6 0 4.8 1.2L12 9l2.2-2.1c1.3-1.2 3-1.9 4.8-1.2 2.7 1 3.9 4.2 2.5 7-2 3.5-9.5 8.3-9.5 8.3z" fill="currentColor"/></svg>
+        Amor verdadeiro
+      </span>
+
+      <h1 class="title">Feliz aniversário, Princesa JoJo ✨</h1>
+      <p class="subtitle">
+        No Reino de São Bernardo do Campo, um cavaleiro chamado Dennys chegou em 2023…
+        <span class="typewriter" id="tw"></span>
+      </p>
+
+      <div class="cta">
+        <button class="btn" id="abrirCarta" aria-haspopup="dialog" aria-controls="carta" aria-expanded="false">
+          Abrir a carta 💌
+        </button>
+        <button class="btn ghost" id="estourarCoracoes">
+          Soltar corações 💖
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section>
+    <div class="grid">
+      <article class="card step">
+        <!-- Castle icon -->
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none"><path d="M4 3v4h2V5h2v2h2V5h2v2h2V5h2v2h2V3h-4v2h-2V3h-2v2H8V3H4z" fill="#a11a3a"/><path d="M5 7h14v14H5V7zm3 7h8v7H8v-7z" fill="#ff6b89"/><path d="M9 12h2v2H9v-2zm4 0h2v2h-2v-2z" fill="#a11a3a"/></svg>
+        <div>
+          <h3>O castelo</h3>
+          <p>Onde a aurora beija as muralhas, vivia JoJo — radiante e única, aguardando o capítulo que mudaria tudo.</p>
+        </div>
+      </article>
+
+      <article class="card step">
+        <!-- Sword + shield icon -->
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none"><path d="M3 21l6-6 3 3-6 6H3v-3z" fill="#a11a3a"/><path d="M14 3l7 7-8.5 8.5a2.1 2.1 0 01-3 0l-4-4a2.1 2.1 0 010-3L14 3z" fill="#ff6b89"/></svg>
+        <div>
+          <h3>O cavaleiro</h3>
+          <p>Dennys, de coragem gentil, atravessou silêncios e trouxe riso, companhia e primavera.</p>
+        </div>
+      </article>
+
+      <article class="card step">
+        <!-- Heart sparkles icon -->
+        <svg viewBox="0 0 24 24" width="28" height="28" aria-hidden="true" fill="none"><path d="M12 21s-7.2-4.5-9.2-8.1C1.6 9.7 2.9 6.7 5.6 5.8c1.6-.5 3.4.1 4.6 1.3L12 8.6l1.8-1.5c1.3-1.2 3-1.8 4.6-1.3 2.7.9 4 3.9 2.8 7.1C19.2 16.5 12 21 12 21z" fill="#ff4d6d"/><circle cx="18.5" cy="5" r="1.2" fill="#ffabc0"/><circle cx="6" cy="4.8" r=".9" fill="#ffabc0"/><circle cx="20.2" cy="9" r=".8" fill="#ffabc0"/></svg>
+        <div>
+          <h3>O amor</h3>
+          <p>Não era lenda — era feitiço real. Dois corações, um reino inteiro celebrando.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <div class="card" style="max-width:1000px;margin:0 auto">
+      <h3 style="margin-top:.2rem">Recadinho do cavaleiro</h3>
+      <p style="margin:.3rem 0 0">Que seus dias sejam leves, que seus sonhos tenham espaço, e que eu esteja sempre ao seu lado para aplaudir cada conquista. Feliz aniversário, meu amor. 🌹</p>
+    </div>
+  </section>
+
+  <footer>
+    <small>Feito com carinho por Dennys • São Bernardo do Campo • <span id="ano"></span> • ✨</small>
+  </footer>
+
+  <!-- Carta modal -->
+  <dialog id="carta" aria-labelledby="tituloCarta" aria-describedby="textoCarta">
+    <div class="letter">
+      <div class="letter-hero">
+        <div>
+          <h2 id="tituloCarta">A carta do conto de fadas 💌</h2>
+          <p style="opacity:.9">Para a Princesa JoJo, do Reino de São Bernardo do Campo</p>
+        </div>
+        <button class="close" id="fecharCarta" aria-label="Fechar carta">✕</button>
+      </div>
+      <div class="letter-body" id="textoCarta">
+        <p>
+          Era uma vez, no mágico Reino de São Bernardo do Campo, uma jovem princesa chamada JoJo. Ela vivia em um castelo alto, cercado por muralhas e silêncio. Embora fosse linda como a aurora e tivesse um coração cheio de sonhos, sentia-se só — como se o mundo tivesse esquecido de sua existência.
+        </p>
+        <p>
+          Mas então, no ano de 2023, surgiu um cavaleiro de armadura brilhante. Seu nome era Dennys. Ele não trouxe apenas espada e bravura, mas também a luz que faltava na vida da princesa.
+        </p>
+        <p>
+          Com um sorriso sincero e presença acolhedora, o cavaleiro quebrou os muros invisíveis da solidão que cercavam o coração de JoJo. Pela primeira vez, ela descobriu que o amor não era lenda, mas um feitiço real — capaz de transformar dias cinzentos em eternas primaveras.
+        </p>
+        <p>
+          Desde então, a princesa e o cavaleiro caminham juntos, escrevendo sua própria história encantada, onde cada capítulo é feito de risos, aventuras e a certeza de que, no Reino de São Bernardo do Campo, o amor sempre vence.
+        </p>
+        <p style="margin-top:1rem; font-weight:700">Com amor, do seu cavaleiro,<br/>Dennys ❤️</p>
+      </div>
+    </div>
+  </dialog>
+
+  <canvas class="burst" id="burst" width="800" height="600" aria-hidden="true"></canvas>
+
+  <script>
+    // Utilities
+    const rand = (min, max) => Math.random() * (max - min) + min;
+
+    // Floating hearts factory
+    (function spawnHearts(){
+      const container = document.getElementById('hearts');
+      const count = 26; // quantidade de corações
+      const heartSVG = (size=24)=>`<svg viewBox='0 0 24 24' width='${size}' height='${size}' aria-hidden='true'><path d='M12 21s-7.2-4.5-9.2-8.1C1.6 9.7 2.9 6.7 5.6 5.8c1.6-.5 3.4.1 4.6 1.3L12 8.6l1.8-1.5c1.3-1.2 3-1.8 4.6-1.3 2.7.9 4 3.9 2.8 7.1C19.2 16.5 12 21 12 21z' fill='${Math.random()>.4?"#ff6b89":"#ff4d6d"}'/></svg>`;
+      for(let i=0;i<count;i++){
+        const d = document.createElement('div');
+        d.className = 'heart';
+        const size = Math.floor(rand(14, 34));
+        d.style.left = rand(-10, 100) + 'vw';
+        d.style.bottom = rand(-10, 20) + 'vh';
+        d.style.animation = `floatUp ${rand(16, 30)}s linear ${rand(-30, 0)}s infinite`;
+        d.innerHTML = heartSVG(size);
+        container.appendChild(d);
+      }
+    })();
+
+    // Typewriter rotating phrases
+    const phrases = [
+      'e a magia virou verdade.',
+      'e a solidão virou riso.',
+      'e o castelo ganhou primavera.',
+      'e nasceu uma história sem fim.',
+      'e a princesa conheceu o amor.'
+    ];
+    (function typeLoop(){
+      const el = document.getElementById('tw');
+      let i=0, char=0, erasing=false;
+      const speed = 48, pause = 1400;
+      function tick(){
+        const text = phrases[i];
+        if(!erasing){
+          char++;
+          el.textContent = text.slice(0,char);
+          if(char === text.length){ erasing = true; setTimeout(tick, pause); return; }
+        } else {
+          char--;
+          el.textContent = text.slice(0,char);
+          if(char === 0){ erasing = false; i = (i+1)%phrases.length; }
+        }
+        setTimeout(tick, speed);
+      }
+      tick();
+    })();
+
+    // Carta modal
+    const carta = document.getElementById('carta');
+    const abrir = document.getElementById('abrirCarta');
+    const fechar = document.getElementById('fecharCarta');
+    abrir.addEventListener('click', () => { carta.showModal(); abrir.setAttribute('aria-expanded','true'); });
+    fechar.addEventListener('click', () => { carta.close(); abrir.setAttribute('aria-expanded','false'); });
+    carta.addEventListener('click', (e)=>{ if(e.target === carta) carta.close(); });
+
+    // Footer year
+    document.getElementById('ano').textContent = new Date().getFullYear();
+
+    // Hearts burst (confetti estilo coração)
+    const burst = document.getElementById('burst');
+    const ctx = burst.getContext('2d');
+    function resizeCanvas(){
+      burst.width = innerWidth * devicePixelRatio;
+      burst.height = innerHeight * devicePixelRatio;
+      ctx.scale(devicePixelRatio, devicePixelRatio);
+    }
+    addEventListener('resize', resizeCanvas); resizeCanvas();
+
+    const particles = [];
+    function heartPath(ctx, x, y, size){
+      const s = size/2;
+      ctx.moveTo(x, y);
+      ctx.bezierCurveTo(x, y - s, x - s, y - s, x - s, y);
+      ctx.bezierCurveTo(x - s, y + s, x, y + s*1.6, x, y + s*2.2);
+      ctx.bezierCurveTo(x, y + s*1.6, x + s, y + s, x + s, y);
+      ctx.bezierCurveTo(x + s, y - s, x, y - s, x, y);
+    }
+
+    function addBurst(x,y){
+      for(let i=0;i<40;i++){
+        particles.push({
+          x, y,
+          r: rand(6,16),
+          vx: rand(-4,4),
+          vy: rand(-6,-1),
+          ay: .12,
+          life: rand(50,100),
+          hue: Math.random()>.5 ? '#ff4d6d' : '#ff7a95'
+        });
+      }
+    }
+
+    function draw(){
+      ctx.clearRect(0,0,innerWidth,innerHeight);
+      particles.forEach((p, idx)=>{
+        p.x += p.vx; p.y += p.vy; p.vy += p.ay; p.life--;
+        ctx.save(); ctx.translate(p.x, p.y); ctx.beginPath();
+        heartPath(ctx, 0, 0, p.r); ctx.fillStyle = p.hue; ctx.fill(); ctx.restore();
+        if(p.life<=0) particles.splice(idx,1);
+      });
+      requestAnimationFrame(draw);
+    }
+    draw();
+
+    document.getElementById('estourarCoracoes').addEventListener('click', (e)=>{
+      const rect = e.target.getBoundingClientRect();
+      addBurst(rect.left + rect.width/2, rect.top + rect.height/2);
+    });
+    // Também no clique geral para diversão
+    document.addEventListener('click', (e)=>{
+      if(e.target.closest('#estourarCoracoes')) return; // evita duplicar
+      addBurst(e.clientX, e.clientY);
+    });
+  </script>
+</body>
+</html>
